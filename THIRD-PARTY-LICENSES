@@ -1,0 +1,51 @@
+hq v2026.11.30.00 (aarch64 and x86_64) - third-party components
+
+hq is the HTTP/3 sample client of Meta's proxygen, built unmodified from
+https://github.com/facebook/proxygen at tag v2026.11.30.00. The full text of every
+licence below is in the licenses/ directory next to this file.
+
+Compiled into hq:
+  proxygen               BSD-3-Clause   https://github.com/facebook/proxygen (c45f9779c6d7)
+  folly                  Apache-2.0     https://github.com/facebook/folly (08a35a08b2cb)
+  fizz                   BSD-3-Clause   https://github.com/facebookincubator/fizz (68b0a7460b14)
+  wangle                 Apache-2.0     https://github.com/facebook/wangle (29791664ed29)
+  mvfst                  MIT            https://github.com/facebook/mvfst (e8eb0c3fb1ba)
+  fmt                    MIT            https://github.com/fmtlib/fmt (fmt-12.1.0)
+  fast_float             MIT            https://github.com/fastfloat/fast_float (fast_float-8.0.0)
+  boost                  BSL-1.0        https://www.boost.org (boost-1.83.0)
+  c-ares                 MIT            https://github.com/c-ares/c-ares (c-ares-1.34.7)
+  liboqs                 MIT and others https://github.com/open-quantum-safe/liboqs (liboqs-0.12.0)
+
+Third-party code bundled in the projects above and compiled into hq:
+  http_parser (in proxygen)          MIT            licenses/proxygen-http_parser.txt
+  llhttp (in proxygen)               MIT            licenses/proxygen-llhttp.txt
+  Boost.Context fcontext (in folly)  BSL-1.0        licenses/folly-boost-fcontext.txt
+  Better Enums (in mvfst)            BSD-2-Clause   licenses/mvfst-better-enums.txt
+  expected, optional (in mvfst)      BSL-1.0        licenses/boost.txt
+  Chromium WindowedFilter (in mvfst) BSD-3-Clause   licenses/mvfst-chromium-windowed-filter.txt
+  XKCP Keccak (in liboqs)            CC0-1.0        public domain dedication, no notice required
+  brg_endian.h (in liboqs)           BSD-style      licenses/liboqs/brg_endian.txt
+  x86_64 helpers (in liboqs, x86_64) Apache-2.0     licenses/folly.txt contains the Apache-2.0 text
+
+Modifications: proxygen's build tooling applies two patches before building,
+boost_1_83_0.patch (adds an equality operator to a Boost.Serialization header) and
+c-ares-mintimeout.patch (adds a configurable minimum query timeout to c-ares).
+No other source is modified.
+
+fast_float is offered under MIT, Apache-2.0 or BSL-1.0; it is used here under MIT.
+liboqs is built with only the Kyber and ML-KEM key encapsulation mechanisms
+(OQS_MINIMAL_BUILD). Its general licence is in licenses/liboqs.txt; the licences of
+the Kyber, ML-KEM and common modules it includes are in licenses/liboqs/.
+
+Shared libraries shipped in lib/ (unmodified Debian 12 binaries; licence
+texts are the Debian copyright files):
+  libevent-2.1.so.7      2.1.12-stable-8+deb12u1  Debian package libevent-2.1-7
+  libgflags.so.2.2       2.2.2-2                  Debian package libgflags2.2
+  libglog.so.1           0.6.0-2                  Debian package libgoogle-glog0v6
+  liblzma.so.5           5.4.1-1+deb12u2          Debian package liblzma5
+  libsodium.so.23        1.0.18-1+deb12u1         Debian package libsodium23
+  libunwind.so.8         1.6.2-3                  Debian package libunwind8
+  libzstd.so.1           1.5.4+dfsg2-5+deb12u1    Debian package libzstd1
+
+Provided by the system at runtime (not shipped): glibc, libstdc++, libgcc_s,
+libatomic, OpenSSL (libssl, libcrypto), zlib.
